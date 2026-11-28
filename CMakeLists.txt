@@ -46,8 +46,8 @@ add_executable(checkmate_tests tests/checkmate_tests.cpp src/resources.qrc)
 target_link_libraries(checkmate_tests PRIVATE checkmate_core Qt6::Test)
 add_dependencies(checkmate_tests checkmate)
 find_program(XVFB_RUN xvfb-run REQUIRED)
-add_test(NAME checkmate_tests COMMAND ${XVFB_RUN} -a $<TARGET_FILE:checkmate_tests>)
-set_tests_properties(checkmate_tests PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=rhi;QSG_RHI_BACKEND=opengl;LIBGL_ALWAYS_SOFTWARE=1")
+add_test(NAME checkmate_tests COMMAND ${XVFB_RUN} -a -s "-screen 0 1280x1400x24" $<TARGET_FILE:checkmate_tests>)
+set_tests_properties(checkmate_tests PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=xcb;QT_QUICK_BACKEND=rhi;QSG_RHI_BACKEND=opengl;LIBGL_ALWAYS_SOFTWARE=1")
 
 # --version answers without a display. A checkout without tags reports git's commit or "dev" rather than a number.
 add_test(NAME checkmate_version_without_display

@@ -958,7 +958,8 @@ private slots:
             QVERIFY(view);
             for (const QSize size : {QSize(1280,850),QSize(760,1240)}) {
                 window->resize(size);
-                QTest::qWait(150);
+                QTRY_COMPARE(window->size(),size);
+                QTRY_COMPARE(board->width(),qreal(size.width()));
                 for (int set=0;set<4;++set) {
                     backend.setPieceSet(set);
                     // The view answers from the last frame it drew, and a slow renderer takes its time over one.
@@ -979,7 +980,8 @@ private slots:
             }
             backend.setPieceSet(0);
             window->resize(original);
-            QTest::qWait(100);
+            QTRY_COMPARE(window->size(),original);
+            QTRY_COMPARE(board->width(),qreal(original.width()));
         }
         {
             // Everything that isn't the board is in one slim footer under it.
